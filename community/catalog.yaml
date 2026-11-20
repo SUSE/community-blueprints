@@ -10,6 +10,7 @@ spec:
   categories:
     - chat
     - testing
+    - infrastructure
   blueprints:
     - name: apertus-8b-chat
       category: chat
@@ -17,3 +18,5 @@ spec:
       category: chat
     - name: simple-chatbot-with-rag-vllm-sim
       category: testing
+    - name: nvidia-runai-oss
+      category: infrastructure
