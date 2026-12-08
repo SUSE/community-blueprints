@@ -9,14 +9,14 @@ spec:
   description: Unsupported community blueprints for SUSE AI Factory.
   categories:
     - chat
-    - testing
     - infrastructure
+    - testing
   blueprints:
     - name: apertus-8b-chat
       category: chat
     - name: eurollm-22b-chat
       category: chat
-    - name: simple-chatbot-with-rag-vllm-sim
-      category: testing
     - name: nvidia-runai-oss
       category: infrastructure
+    - name: simple-chatbot-with-rag-vllm-sim
+      category: testing
