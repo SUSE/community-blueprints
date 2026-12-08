@@ -8,7 +8,7 @@ metadata:
     ai-factory.suse.com/blueprint-version: 1.0.0
     ai-factory.suse.com/category: infrastructure
   annotations:
-    ai-factory.suse.com/maintainer: https://github.com/SUSE/aif
+    ai-factory.suse.com/maintainer: https://github.com/gunamata
   name: nvidia-runai-oss-1-0-0
 spec:
   displayName: NVIDIA RunAI OSS
