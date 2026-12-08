@@ -11,7 +11,7 @@
 - [ ] Ran `python scripts/catalog.py gen` and committed the updated `community/catalog.yaml`
 - [ ] `spec.description` lists prerequisites, exposed endpoints, and any licensing notes
 - [ ] Chart versions and image tags are pinned
-- [ ] `spec.source` is `Custom`; `spec.icon` (if set) is a small `data:` URI or an `https://` URL you control
+- [ ] `spec.source` is `Community`; `spec.icon` (if set) is a small `data:` URI or an `https://` URL you control
 - [ ] `ai-factory.suse.com/maintainer` annotation points at me (or my project)
 - [ ] I understand community blueprints are **not supported by SUSE** and I will maintain this blueprint
 

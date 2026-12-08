@@ -41,10 +41,11 @@ CATEGORY_LABEL = "ai-factory.suse.com/category"
 # about it. Operator ignores it; it is for users and maintainers.
 MAINTAINER_ANNOTATION = "ai-factory.suse.com/maintainer"
 
-# Community blueprints always declare source Custom, so a submission cannot claim
-# SUSE, Nvidia or Partner provenance. The Blueprint CRD has no Community value
-# yet; once aif adds one, switch this to "Community" (and update the docs).
-COMMUNITY_SOURCE = "Custom"
+# Community blueprints declare source Community, so a submission cannot claim
+# SUSE, Nvidia or Partner provenance. Custom is still accepted for blueprints
+# written before the CRD had Community (and for older aif-operators); migrate
+# them and drop it from this set.
+COMMUNITY_SOURCES = {"Community", "Custom"}
 
 # spec.icon rules. The CRD enforces the scheme, raster types and size; the host
 # rules mirror the SUSE AI Factory UI (browserSafeBlueprintIcon), which silently
@@ -174,8 +175,8 @@ def check_file(path):
     for field in ("displayName", "description", "components", "source"):
         if not spec.get(field):
             errors.append(f"spec.{field} is required")
-    if spec.get("source") and spec.get("source") != COMMUNITY_SOURCE:
-        errors.append(f"spec.source must be '{COMMUNITY_SOURCE}', got {spec.get('source')!r}")
+    if spec.get("source") and spec.get("source") not in COMMUNITY_SOURCES:
+        errors.append(f"spec.source must be 'Community', got {spec.get('source')!r}")
     errors.extend(icon_errors(spec.get("icon")))
 
     info = {

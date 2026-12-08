@@ -18,8 +18,8 @@ env:
   # Blueprint/BlueprintCatalog CRDs are fetched live from the operator repo so
   # validation always tracks the current, evolving schema. Pin CRD_REF to a tag
   # contributors should target, or leave on main to validate against latest.
-  # Community blueprints use spec.source: Custom until aif adds a Community
-  # source; then switch COMMUNITY_SOURCE in scripts/catalog.py.
+  # Community blueprints use spec.source: Community (Custom is still
+  # accepted for older blueprints; see COMMUNITY_SOURCES in scripts/catalog.py).
   CRD_REPO: SUSE/aif
   CRD_REF: main
   CRD_BLUEPRINT: charts/aif-operator/crds/ai-factory.suse.com_blueprints.yaml

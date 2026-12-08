@@ -69,7 +69,7 @@ spec:
 | `metadata.name` = `<name>-<version>` with dots→dashes | operator slug convention |
 | labels `blueprint-name` / `blueprint-version` match filename & `spec.version` | no drift |
 | annotation `ai-factory.suse.com/maintainer` set (GitHub handle, email or URL) | unsupported content needs a named owner |
-| `spec.source: Custom` | community blueprints are never labelled SUSE, Nvidia or Partner (see note below) |
+| `spec.source: Community` (legacy `Custom` still accepted) | community blueprints are never labelled SUSE, Nvidia or Partner |
 | optional `spec.icon`: `https://` URL on a public DNS hostname, or a base64 `png`/`gif`/`jpeg`/`webp` `data:` URI, max 16384 characters (no `http://`, SVG, IP addresses or internal hostnames) | the UI only renders icons that meet these rules |
 | required: `displayName`, `description`, `components` | usable catalog entry |
 | the CR validates against the live Blueprint CRD schema | valid on the cluster |
@@ -77,12 +77,6 @@ spec:
 | ClusterRepo files have the fixed shape above and their `(name, url)` is in `ALLOWED_CLUSTERREPOS` | new chart sources are maintainer-approved |
 | no other manifest under `community/`: only `blueprints/*.yaml`, `clusterrepos/*.yaml` and `catalog.yaml` (any `.yaml`/`.yml`/`.json`, symlinks included, is rejected) | Fleet applies everything under `community/` |
 | `community/catalog.yaml` is regenerated (not stale) | aggregate never drifts |
-
-> [!NOTE]
-> The Blueprint CRD does not have a `Community` source yet, so community
-> blueprints use `Custom` for now. A dedicated `Community` source is planned in
-> SUSE AI Factory; once it lands, CI will require `spec.source: Community` and
-> existing blueprints will be migrated.
 
 ## Review
 

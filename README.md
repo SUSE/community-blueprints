@@ -61,9 +61,8 @@ maintainer-reviewed change. Because Fleet removes a `ClusterRepo` from clusters
 when its file is deleted, never remove one while Blueprints still use it.
 Nothing is added to a cluster unless an administrator opts in with this entry.
 
-Community blueprints use `spec.source: Custom` and may set an optional
-`spec.icon`. The Blueprint CRD has no `Community` source yet; a dedicated one
-is planned, and this repo will switch to it once SUSE AI Factory supports it.
+Community blueprints use `spec.source: Community` (older blueprints may still use `Custom`) and may set an optional
+`spec.icon`.
 `spec.icon` needs an aif-operator whose Blueprint CRD includes it (newer than
 2.2.0).
 
